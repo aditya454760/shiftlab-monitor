@@ -1,6 +1,6 @@
 # Local-browser release gate
 
-Status: manual smoke test passed in Windows Chrome 159.0.8154.60 on 19 December 2026. Automated Playwright checks remain pending. The tests use the local `file://` application intentionally, not a server-hosted page.
+Status: manual smoke test passed in Windows Chrome 159.0.8154.60 on 19 December 2026. Automated Playwright checks passed in Chromium on GitHub Actions for the v0.1.2 release commit ([run](https://github.com/aditya454760/shiftlab-monitor/actions/runs/50509046058)). The tests use the local `file://` application intentionally, not a server-hosted page.
 
 ## Automated test (recommended)
 
@@ -16,7 +16,7 @@ The suite opens the actual generated HTML from disk, operates the native file in
 
 ## Manual fallback (Chrome or Edge on your computer)
 
-1. Extract the source ZIP and double-click `ShiftLab-Monitor.html`. Confirm the address starts with `file:///`.
+1. Clone or download this repository and double-click `ShiftLab-Monitor.html`. Confirm the address starts with `file:///`.
 2. Use the actual file picker to choose `examples/delayed-early.csv`. Keep the default target of 80%.
 3. Verify **96 pending**, **20.00% – 100.00%**, and **Unresolved** (24/120 labels received).
 4. Enter sample size **9** and seed **42**. Click **Export review IDs**, then **Save JSON report**. Save both downloads. Export the review again with the same seed and verify the two review files are identical.
@@ -43,4 +43,4 @@ The manual checker verifies content, not the fact that the browser actually perf
 - Chrome DevTools console: no errors or issues visible at inspection after the late CSV.
 - HTML SHA-256: `4b3f0800498652d095c7d3892bcddf23672f174a67b821efc74a0f067a915227`.
 
-This is a manual smoke test of one browser. Automated Playwright and cross-browser coverage remain open.
+This is a manual smoke test of one browser. Automated Playwright coverage runs in Chromium only; other browsers remain untested.
