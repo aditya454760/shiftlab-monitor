@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+/*LICENSE*/
+--><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ShiftLab Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#163133;font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 5% 64px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #c7d5cf;padding-bottom:18px;font-size:17px}header b:before{content:"";display:inline-block;width:21px;height:15px;vertical-align:middle;margin-right:10px;background:linear-gradient(120deg,#08796b 42%,transparent 42% 56%,#e49843 56%)}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1.6px;margin:30px 0 4px;line-height:1.15}h2{font-size:19px;margin:0}p{margin:6px 0 14px;color:#496062}small,label,th{font-size:13px;color:#465f60}button,.btn,input,select{font:inherit;border:1px solid #b7c9c6;background:white;border-radius:7px;padding:10px 14px;color:#163133}button,.btn{font-weight:600;cursor:pointer}.primary{background:#09685c;color:white;border-color:#09685c}button:hover,.btn:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}section,.card{background:white;border:1px solid #dae3df;border-radius:13px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.card{margin:0;padding:16px}.card b{display:block;font-size:25px;letter-spacing:-1px}select,input{width:100%;display:block;margin-top:4px;min-width:0}label{min-width:0}#file{max-width:320px;font-size:14px}#status{padding:15px;background:#e3f3ed;border-radius:8px;margin:16px 0}#error{color:#9b3127;font-weight:bold}.scroll{overflow:auto;max-height:390px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e0e7e4;white-space:nowrap}th{position:sticky;top:0;background:white}th:first-child,td:first-child{text-align:left}code{background:#e7eeeb;padding:2px 5px}#track{height:17px;background:#e8eeeb;position:relative;border-radius:5px;margin:22px 0 10px}#track i{position:absolute;height:100%;background:#0c7969}#track .maybe{background:repeating-linear-gradient(120deg,#f1cb97 0 6px,#f8e3c6 6px 10px)}#track .mark{height:29px;width:2px;background:#1d2929;top:-6px}#n{width:105px}#seed{width:170px}.actions{justify-content:flex-start}.card b{overflow-wrap:anywhere}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0c7969;outline-offset:3px}#status[data-state="Below target"]{background:#f9e2dc;color:#812c20}#status[data-state="Unresolved"]{background:#f8edd8;color:#79500d}footer{margin-top:25px}summary{cursor:pointer}details{margin-top:12px}
+</style>
+<main><header><b>ShiftLab Monitor</b><small>Local analysis &nbsp; / &nbsp; v0.1.2</small></header>
+<h1>Can you trust this batch?</h1><p>Check classification results, even when some outcomes are still missing.</p>
+<section><div class="row"><div><b>Open a CSV file</b><br><small>Data stays in this browser tab.</small></div><input type="file" aria-label="Prediction CSV" id="file" accept=".csv,text/csv"><button id="demo">Try sample data</button></div>
+<details><summary>CSV format</summary><p>Include one prediction and one actual class per row. Leave missing outcomes blank. Optionally add a unique ID and a group such as week, site or model version. Map columns below.</p><code>id,prediction,actual,group</code><br><code>42,billing,,week-1</code></details>
+<p id="error" role="alert"></p>
+<div id="controls" hidden><p id="source"></p><div class="grid"><label>Prediction<select id="pred"></select></label><label>Actual class<select id="truth"></select></label><label>Group by<select id="grp"></select></label><label>Unique ID<select id="uid"></select></label><label>Accuracy target %<input type="number" id="target" min="0" max="100" step="any" value="80"></label></div></div></section>
+<div id="report" hidden>
+<div class="grid" id="cards"></div>
+<section><div class="row"><h2>Possible accuracy for the full batch</h2><b id="range"></b></div>
+<div id="track"><i id="known"></i><i id="maybe" class="maybe"></i><i id="mark" class="mark"></i></div>
+<small>Green = confirmed correct · Stripes = pending · Grey = confirmed errors · Line = target</small>
+<div id="status" aria-live="polite"></div>
+<small>These bounds cover every possible outcome of the missing labels. They apply only to this batch. The labelled subset may be unrepresentative.</small></section>
+<section><h2>Decision support</h2><p id="decision"></p><div class="grid" id="decisionCards"></div><small>Counts are hypothetical outcomes needed to settle the target, not forecasts or a guaranteed review budget.</small></section>
+<section id="segments"><h2>Group breakdown</h2><div class="scroll" id="groups"></div></section>
+<section><h2>Class performance</h2><p>Labelled rows only. A dash means the metric is undefined.</p><div class="scroll" id="classes"></div></section>
+<section><h2>Take action</h2><p>Draw a random sample of pending records without replacement. Retrieve their labels, fill the original CSV and reopen it. Leave the seed blank for a fresh draw, or reuse a recorded seed with the identical CSV and column mapping to reproduce a draw.</p>
+<div class="row actions"><label>Sample size<input id="n" type="number" value="25" min="1" step="1"></label><label>Review seed (optional)<input id="seed" type="text" inputmode="numeric" placeholder="Auto-generate"></label><button class="primary" id="sample">Export review IDs</button><button id="save">Save JSON report</button><button id="clear">Clear data</button></div>
+<small>Review JSON contains the seed, algorithm, dataset fingerprint, column mapping, record numbers, source line numbers and IDs. Reports contain class and group names. Treat both as private.</small></section></div>
+<footer><small>Single-label classification · Exact text matching after trimming · No network requests</small></footer></main>
+<script>
+/*CORE*/
+const $=id=>document.getElementById(id),pct=n=>n===null?'—':(n*100).toFixed(2)+'%';
+let data,result,sourceText="",loadToken=0;
+function table(id,headers,rows){
+ const el=document.createElement('table');
+ for(const [i,row] of [headers,...rows].entries()){
+  const tr=el.insertRow();
+  for(const v of row){const cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell);}
+ }
+ $(id).replaceChildren(el);
+}
+function cardList(id,items){
+ $(id).replaceChildren();
+ for(const [label,value] of items){
+  const box=document.createElement('div'),b=document.createElement('b');box.className='card';b.textContent=value;box.append(label,b);$(id).append(box);
+ }
+}
+const countText=n=>n===null?'Not possible':n.toLocaleString();
+async function fingerprint(text){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text.replace(/^\uFEFF/,"")));
+ return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+}
+function render(){
+ $('report').hidden=true;$('error').textContent='';result=null;
+ try{
+  const floor=parseTargetPercent($('target').value);
+  result=assess(data,{prediction:$('pred').value,actual:$('truth').value,group:$('grp').value,id:$('uid').value},floor);
+  const s=result.summary,o=s.overall;
+  cardList('cards',[['Labels received',o.known.toLocaleString()+' / '+o.total.toLocaleString()],['Label coverage',pct(o.coverage)],['Observed (labelled rows only)',pct(o.accuracy)],['Balanced (labelled only)',pct(s.balanced)],['Majority (labelled only)',pct(s.majority)]]);
+  $('decision').textContent=o.status==='Meets target'?'The target is already guaranteed for this batch.':o.status==='Below target'?'The target is impossible for this batch, even if every pending prediction is correct.':'Either outcome is still possible. Review or wait for more ground truth.';
+  cardList('decisionCards',[['Uncertainty width',pct(o.pending/o.total)],['More correct labels to meet',countText(o.additionalCorrectNeeded)],['More incorrect labels to fail',countText(o.additionalIncorrectNeeded)],['Pending accuracy needed',o.pendingAccuracyRequired===null?'—':pct(o.pendingAccuracyRequired)]]);
+  $('range').textContent=pct(o.lower)+' – '+pct(o.upper);
+  $('known').style.width=o.lower*100+'%';$('maybe').style.left=o.lower*100+'%';$('maybe').style.width=(o.upper-o.lower)*100+'%';$('mark').style.left=floor*100+'%';
+  $('status').setAttribute('data-state',o.status);$('status').textContent=o.status+' · '+result.pending.length+' pending. '+(o.status==='Unresolved'?'The remaining outcomes can still change the verdict.':o.status==='Below target'?'Even if all remaining predictions are correct, accuracy stays below target.':'Confirmed correct predictions already meet the target.');
+  $('segments').hidden=!s.groups.length;
+  table('groups',['Group','Labelled / total','Coverage','Labelled accuracy','Minimum','Maximum','Status','Correct needed','Incorrect to fail'],s.groups.map(t=>[t.group||'(missing)',t.known+' / '+t.total,pct(t.coverage),pct(t.accuracy),pct(t.lower),pct(t.upper),t.status,countText(t.additionalCorrectNeeded),countText(t.additionalIncorrectNeeded)]));
+  table('classes',['Class','Actual','Predicted','Correct','Precision','Recall'],s.perClass.map(c=>[c.label,c.actual,c.predicted,c.hits,pct(c.precision),pct(c.recall)]));
+  $('sample').disabled=!result.pending.length;$('report').hidden=false;
+ }catch(e){$('error').textContent=e.message;}
+}
+function reset(){loadToken++;data=result=null;sourceText='';$('seed').value='';$('controls').hidden=$('report').hidden=true;$('error').textContent='';result=null;$('file').value='';for(const k of ['cards','decisionCards','decision','groups','classes','source','pred','truth','grp','uid','range','status'])$(k).replaceChildren();}
+function loadCSV(str,name){
+ reset();
+ try{
+  sourceText=str;data=parseCSV(str);$('source').textContent=name;
+  for(const [id,key,idx] of [['pred','prediction',0],['truth','actual',1],['grp','group',-1],['uid','id',-1]]){
+   const select=$(id);
+   if(idx<0)select.add(new Option('None',''));
+   for(const col of data.header)select.add(new Option(col,col));
+   select.value=data.header.includes(key)?key:data.header[idx]||'';
+  }
+  $('controls').hidden=false;render();
+ }catch(e){$('error').textContent=e.message;}
+}
+function save(obj,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('controls').onchange=render;
+$('demo').onclick=()=>loadCSV(/*EXAMPLE*/,'Illustrative support tickets · demo');
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const token=++loadToken;try{const str=await f.text();if(token===loadToken)loadCSV(str,f.name);}catch(e){if(token===loadToken){reset();$('error').textContent='File could not be read.';}}};
+$('save').onclick=async()=>{const snapshot=result,text=sourceText;if(!snapshot)return;try{const hash=await fingerprint(text);save({...snapshot.summary,datasetSha256:hash},'shiftlab-report.json');$('error').textContent='';}catch(e){$('error').textContent='Could not export report: '+e.message;}};
+$('sample').onclick=async()=>{const snapshot=result,text=sourceText;if(!snapshot)return;try{
+ const n=parseWhole($('n').value,'Sample size',{min:1});
+ const seedText=$('seed').value;
+ const seed=seedText.trim()===''?crypto.getRandomValues(new Uint32Array(1))[0]:parseWhole(seedText,'Seed',{max:0xffffffff});
+ const hash=await fingerprint(text);
+ save(reviewDraw(snapshot.pending,n,seed,hash,snapshot.summary.columns),'review-ids.json');
+ $('error').textContent='';
+}catch(e){$('error').textContent=e.message;}};
+$('clear').onclick=reset;
+</script></html>

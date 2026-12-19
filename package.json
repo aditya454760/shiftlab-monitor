@@ -1,0 +1,15 @@
+{
+  "name": "shiftlab-monitor",
+  "private": true,
+  "version": "0.1.2",
+  "main": "core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "build:check": "node build.js --check"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,127 @@
+{
+  "format": "shiftlab-replay-pairs-v1",
+  "source": "ShiftLab-audit-evidence.zip / ShiftLab-evidence.zip",
+  "model": "fullLinear",
+  "seed": 0,
+  "description": "Archived French chronological household-power test predictions from the weighted linear SVM fit on one million training records.",
+  "dataset": "Individual Household Electric Power Consumption \u2014 Georges Hebrail and Alice Berard (2006), UCI Machine Learning Repository",
+  "datasetDoi": "https://doi.org/10.24432/C58K54",
+  "datasetLicense": "CC BY 4.0",
+  "datasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceFiles": {
+    "replication/raw/fullLinear_0.npy": "a80ed6c75e13363522e724d22957f56ccfcfbbc80f921cc99d245e7db7a05415",
+    "million/outcomes/target_y.npy": "d563d5166644f2449d7ffc644aa61b9519dfcd4aac07970a5c21b9231cb8d2d0",
+    "replication/A_scored.csv": "a599d94801b042dfff04d3e1b7d73d5f6cda81b7ac2af3092338c79721df8fb6",
+    "million/checked20.csv": "d49acf46a285bd33f9c411a85cf0183d8a8e7fd16ed8cccd65b6c644697ca99b"
+  },
+  "encoding": "byte per row (2 * prediction + actual), gzip; chronological target order; both classes are binary",
+  "sha256UncompressedPairs": "2b91d8043acffa35d05522b4fa05f188bfda3d250131e5247620ba9e3c7e8c02",
+  "total": 1008259,
+  "groups": [
+    {
+      "group": "2008-12",
+      "total": 30059
+    },
+    {
+      "group": "2009-01",
+      "total": 44638
+    },
+    {
+      "group": "2009-02",
+      "total": 40192
+    },
+    {
+      "group": "2009-03",
+      "total": 44636
+    },
+    {
+      "group": "2009-04",
+      "total": 43196
+    },
+    {
+      "group": "2009-05",
+      "total": 44632
+    },
+    {
+      "group": "2009-06",
+      "total": 39835
+    },
+    {
+      "group": "2009-07",
+      "total": 44632
+    },
+    {
+      "group": "2009-08",
+      "total": 43689
+    },
+    {
+      "group": "2009-09",
+      "total": 43194
+    },
+    {
+      "group": "2009-10",
+      "total": 44638
+    },
+    {
+      "group": "2009-11",
+      "total": 43198
+    },
+    {
+      "group": "2009-12",
+      "total": 44636
+    },
+    {
+      "group": "2010-01",
+      "total": 41447
+    },
+    {
+      "group": "2010-02",
+      "total": 40316
+    },
+    {
+      "group": "2010-03",
+      "total": 42553
+    },
+    {
+      "group": "2010-04",
+      "total": 43198
+    },
+    {
+      "group": "2010-05",
+      "total": 44638
+    },
+    {
+      "group": "2010-06",
+      "total": 43196
+    },
+    {
+      "group": "2010-07",
+      "total": 44638
+    },
+    {
+      "group": "2010-08",
+      "total": 37354
+    },
+    {
+      "group": "2010-09",
+      "total": 37903
+    },
+    {
+      "group": "2010-10",
+      "total": 44638
+    },
+    {
+      "group": "2010-11",
+      "total": 37203
+    }
+  ],
+  "mask": "withhold actual only for one-based record numbers divisible by 5; artificial label withholding independent of outcome values",
+  "expected": {
+    "pending": 201651,
+    "labelled": 806608,
+    "confirmedCorrect": 619220,
+    "fullCorrect": 773980,
+    "fullAccuracy": 0.7676400607383619,
+    "archivedFullAccuracy": 0.7676400607383619
+  }
+}

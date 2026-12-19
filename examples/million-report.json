@@ -1,0 +1,274 @@
+{
+  "floor": 0.8,
+  "overall": {
+    "total": 1008259,
+    "known": 1008259,
+    "correct": 800607,
+    "accuracy": 0.7940489497242276,
+    "lower": 0.7940489497242276,
+    "upper": 0.7940489497242276,
+    "status": "Below target"
+  },
+  "groups": [
+    {
+      "group": "2008-12",
+      "total": 30059,
+      "known": 30059,
+      "correct": 23980,
+      "accuracy": 0.7977643966865166,
+      "lower": 0.7977643966865166,
+      "upper": 0.7977643966865166,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-01",
+      "total": 44638,
+      "known": 44638,
+      "correct": 37035,
+      "accuracy": 0.8296742685604194,
+      "lower": 0.8296742685604194,
+      "upper": 0.8296742685604194,
+      "status": "Meets target"
+    },
+    {
+      "group": "2009-02",
+      "total": 40192,
+      "known": 40192,
+      "correct": 31703,
+      "accuracy": 0.7887888136942676,
+      "lower": 0.7887888136942676,
+      "upper": 0.7887888136942676,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-03",
+      "total": 44636,
+      "known": 44636,
+      "correct": 35838,
+      "accuracy": 0.8028945245989784,
+      "lower": 0.8028945245989784,
+      "upper": 0.8028945245989784,
+      "status": "Meets target"
+    },
+    {
+      "group": "2009-04",
+      "total": 43196,
+      "known": 43196,
+      "correct": 33715,
+      "accuracy": 0.780512084452264,
+      "lower": 0.780512084452264,
+      "upper": 0.780512084452264,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-05",
+      "total": 44632,
+      "known": 44632,
+      "correct": 34734,
+      "accuracy": 0.7782308657465495,
+      "lower": 0.7782308657465495,
+      "upper": 0.7782308657465495,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-06",
+      "total": 39835,
+      "known": 39835,
+      "correct": 31156,
+      "accuracy": 0.7821262708673278,
+      "lower": 0.7821262708673278,
+      "upper": 0.7821262708673278,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-07",
+      "total": 44632,
+      "known": 44632,
+      "correct": 34769,
+      "accuracy": 0.7790150564617315,
+      "lower": 0.7790150564617315,
+      "upper": 0.7790150564617315,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-08",
+      "total": 43689,
+      "known": 43689,
+      "correct": 34655,
+      "accuracy": 0.793220261393028,
+      "lower": 0.793220261393028,
+      "upper": 0.793220261393028,
+      "status": "Below target"
+    },
+    {
+      "group": "2009-09",
+      "total": 43194,
+      "known": 43194,
+      "correct": 35496,
+      "accuracy": 0.8217808028892902,
+      "lower": 0.8217808028892902,
+      "upper": 0.8217808028892902,
+      "status": "Meets target"
+    },
+    {
+      "group": "2009-10",
+      "total": 44638,
+      "known": 44638,
+      "correct": 35986,
+      "accuracy": 0.8061741117433576,
+      "lower": 0.8061741117433576,
+      "upper": 0.8061741117433576,
+      "status": "Meets target"
+    },
+    {
+      "group": "2009-11",
+      "total": 43198,
+      "known": 43198,
+      "correct": 34562,
+      "accuracy": 0.8000833371915367,
+      "lower": 0.8000833371915367,
+      "upper": 0.8000833371915367,
+      "status": "Meets target"
+    },
+    {
+      "group": "2009-12",
+      "total": 44636,
+      "known": 44636,
+      "correct": 36447,
+      "accuracy": 0.8165382202706336,
+      "lower": 0.8165382202706336,
+      "upper": 0.8165382202706336,
+      "status": "Meets target"
+    },
+    {
+      "group": "2010-01",
+      "total": 41447,
+      "known": 41447,
+      "correct": 34749,
+      "accuracy": 0.8383960238376722,
+      "lower": 0.8383960238376722,
+      "upper": 0.8383960238376722,
+      "status": "Meets target"
+    },
+    {
+      "group": "2010-02",
+      "total": 40316,
+      "known": 40316,
+      "correct": 32983,
+      "accuracy": 0.8181119158646691,
+      "lower": 0.8181119158646691,
+      "upper": 0.8181119158646691,
+      "status": "Meets target"
+    },
+    {
+      "group": "2010-03",
+      "total": 42553,
+      "known": 42553,
+      "correct": 35078,
+      "accuracy": 0.8243367095151928,
+      "lower": 0.8243367095151928,
+      "upper": 0.8243367095151928,
+      "status": "Meets target"
+    },
+    {
+      "group": "2010-04",
+      "total": 43198,
+      "known": 43198,
+      "correct": 34461,
+      "accuracy": 0.7977452659845363,
+      "lower": 0.7977452659845363,
+      "upper": 0.7977452659845363,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-05",
+      "total": 44638,
+      "known": 44638,
+      "correct": 34858,
+      "accuracy": 0.7809041623728662,
+      "lower": 0.7809041623728662,
+      "upper": 0.7809041623728662,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-06",
+      "total": 43196,
+      "known": 43196,
+      "correct": 31752,
+      "accuracy": 0.7350680618575794,
+      "lower": 0.7350680618575794,
+      "upper": 0.7350680618575794,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-07",
+      "total": 44638,
+      "known": 44638,
+      "correct": 31951,
+      "accuracy": 0.715780276894126,
+      "lower": 0.715780276894126,
+      "upper": 0.715780276894126,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-08",
+      "total": 37354,
+      "known": 37354,
+      "correct": 31358,
+      "accuracy": 0.8394817154789314,
+      "lower": 0.8394817154789314,
+      "upper": 0.8394817154789314,
+      "status": "Meets target"
+    },
+    {
+      "group": "2010-09",
+      "total": 37903,
+      "known": 37903,
+      "correct": 29081,
+      "accuracy": 0.7672479750943197,
+      "lower": 0.7672479750943197,
+      "upper": 0.7672479750943197,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-10",
+      "total": 44638,
+      "known": 44638,
+      "correct": 34311,
+      "accuracy": 0.7686500291231686,
+      "lower": 0.7686500291231686,
+      "upper": 0.7686500291231686,
+      "status": "Below target"
+    },
+    {
+      "group": "2010-11",
+      "total": 37203,
+      "known": 37203,
+      "correct": 29949,
+      "accuracy": 0.8050157245383437,
+      "lower": 0.8050157245383437,
+      "upper": 0.8050157245383437,
+      "status": "Meets target"
+    }
+  ],
+  "perClass": [
+    {
+      "label": "0",
+      "actual": 564374,
+      "predicted": 584072,
+      "hits": 470397,
+      "recall": 0.8334845333059283,
+      "precision": 0.8053750222575299
+    },
+    {
+      "label": "1",
+      "actual": 443885,
+      "predicted": 424187,
+      "hits": 330210,
+      "recall": 0.7439088953219866,
+      "precision": 0.7784538422912536
+    }
+  ],
+  "majority": 0.5597510163559165,
+  "balanced": 0.7886967143139574
+}

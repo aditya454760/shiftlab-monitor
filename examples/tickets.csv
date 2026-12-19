@@ -1,0 +1,13 @@
+id,prediction,actual,group
+a01,refund,refund,Monday
+a02,billing,billing,Monday
+a03,support,support,Monday
+a04,billing,billing,Monday
+a05,refund,support,Tuesday
+a06,support,support,Tuesday
+a07,billing,,Tuesday
+a08,support,,Tuesday
+a09,support,refund,Wednesday
+a10,billing,billing,Wednesday
+a11,refund,refund,Wednesday
+a12,refund,refund,Wednesday

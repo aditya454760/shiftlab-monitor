@@ -1,0 +1,7 @@
+node_modules/
+*.log
+report.json
+review-ids.json
+.DS_Store
+examples/generated/
+__pycache__/

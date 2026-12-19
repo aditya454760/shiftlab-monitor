@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1",
+  "floor": 0.8,
+  "columns": {
+    "prediction": "prediction",
+    "actual": "actual",
+    "group": "group",
+    "id": "id"
+  },
+  "overall": {
+    "total": 1008259,
+    "known": 806608,
+    "correct": 619220,
+    "pending": 201651,
+    "coverage": 0.8000007934469219,
+    "accuracy": 0.7676839307321525,
+    "lower": 0.6141477537021738,
+    "upper": 0.8141469602552519,
+    "status": "Unresolved",
+    "targetCorrect": 806608,
+    "additionalCorrectNeeded": 187388,
+    "additionalIncorrectNeeded": 14264,
+    "pendingAccuracyRequired": 0.929268885351424
+  },
+  "groups": [
+    {
+      "group": "2008-12",
+      "total": 30059,
+      "known": 24048,
+      "correct": 18563,
+      "pending": 6011,
+      "coverage": 0.8000266143251605,
+      "accuracy": 0.771914504324684,
+      "lower": 0.6175521474433614,
+      "upper": 0.8175255331182009,
+      "status": "Unresolved",
+      "targetCorrect": 24048,
+      "additionalCorrectNeeded": 5485,
+      "additionalIncorrectNeeded": 527,
+      "pendingAccuracyRequired": 0.9124937614373648
+    },
+    {
+      "group": "2009-01",
+      "total": 44638,
+      "known": 35710,
+      "correct": 28281,
+      "pending": 8928,
+      "coverage": 0.799991039025046,
+      "accuracy": 0.7919630355642677,
+      "lower": 0.633563331690488,
+      "upper": 0.833572292665442,
+      "status": "Unresolved",
+      "targetCorrect": 35711,
+      "additionalCorrectNeeded": 7430,
+      "additionalIncorrectNeeded": 1499,
+      "pendingAccuracyRequired": 0.8322132616487455
+    },
+    {
+      "group": "2009-02",
+      "total": 40192,
+      "known": 32154,
+      "correct": 25427,
+      "pending": 8038,
+      "coverage": 0.8000099522292994,
+      "accuracy": 0.7907880823536729,
+      "lower": 0.6326383359872612,
+      "upper": 0.8326283837579618,
+      "status": "Unresolved",
+      "targetCorrect": 32154,
+      "additionalCorrectNeeded": 6727,
+      "additionalIncorrectNeeded": 1312,
+      "pendingAccuracyRequired": 0.8368997263000747
+    },
+    {
+      "group": "2009-03",
+      "total": 44636,
+      "known": 35708,
+      "correct": 27664,
+      "pending": 8928,
+      "coverage": 0.7999820772470652,
+      "accuracy": 0.7747283521899855,
+      "lower": 0.6197687964871404,
+      "upper": 0.8197867192400753,
+      "status": "Unresolved",
+      "targetCorrect": 35709,
+      "additionalCorrectNeeded": 8045,
+      "additionalIncorrectNeeded": 884,
+      "pendingAccuracyRequired": 0.901097670250896
+    },
+    {
+      "group": "2009-04",
+      "total": 43196,
+      "known": 34557,
+      "correct": 25566,
+      "pending": 8639,
+      "coverage": 0.8000046300583388,
+      "accuracy": 0.7398211650316868,
+      "lower": 0.5918603574405038,
+      "upper": 0.791855727382165,
+      "status": "Below target",
+      "targetCorrect": 34557,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2009-05",
+      "total": 44632,
+      "known": 35706,
+      "correct": 26716,
+      "pending": 8926,
+      "coverage": 0.800008962179602,
+      "accuracy": 0.7482215874082787,
+      "lower": 0.5985839756228715,
+      "upper": 0.7985750134432694,
+      "status": "Below target",
+      "targetCorrect": 35706,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2009-06",
+      "total": 39835,
+      "known": 31868,
+      "correct": 23753,
+      "pending": 7967,
+      "coverage": 0.8,
+      "accuracy": 0.7453558428517635,
+      "lower": 0.5962846742814109,
+      "upper": 0.7962846742814108,
+      "status": "Below target",
+      "targetCorrect": 31868,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2009-07",
+      "total": 44632,
+      "known": 35705,
+      "correct": 28177,
+      "pending": 8927,
+      "coverage": 0.7999865567305969,
+      "accuracy": 0.7891611819072959,
+      "lower": 0.6313183366194659,
+      "upper": 0.831331779888869,
+      "status": "Unresolved",
+      "targetCorrect": 35706,
+      "additionalCorrectNeeded": 7529,
+      "additionalIncorrectNeeded": 1399,
+      "pendingAccuracyRequired": 0.8433964377730481
+    },
+    {
+      "group": "2009-08",
+      "total": 43689,
+      "known": 34952,
+      "correct": 27358,
+      "pending": 8737,
+      "coverage": 0.8000183112453936,
+      "accuracy": 0.7827306019684138,
+      "lower": 0.6261988143468608,
+      "upper": 0.8261805031014672,
+      "status": "Unresolved",
+      "targetCorrect": 34952,
+      "additionalCorrectNeeded": 7594,
+      "additionalIncorrectNeeded": 1144,
+      "pendingAccuracyRequired": 0.8691770630651253
+    },
+    {
+      "group": "2009-09",
+      "total": 43194,
+      "known": 34555,
+      "correct": 26723,
+      "pending": 8639,
+      "coverage": 0.7999953697272769,
+      "accuracy": 0.7733468383736073,
+      "lower": 0.6186738898921147,
+      "upper": 0.8186785201648377,
+      "status": "Unresolved",
+      "targetCorrect": 34556,
+      "additionalCorrectNeeded": 7833,
+      "additionalIncorrectNeeded": 807,
+      "pendingAccuracyRequired": 0.9067021646023845
+    },
+    {
+      "group": "2009-10",
+      "total": 44638,
+      "known": 35710,
+      "correct": 27209,
+      "pending": 8928,
+      "coverage": 0.799991039025046,
+      "accuracy": 0.7619434332119854,
+      "lower": 0.609547918813567,
+      "upper": 0.809556879788521,
+      "status": "Unresolved",
+      "targetCorrect": 35711,
+      "additionalCorrectNeeded": 8502,
+      "additionalIncorrectNeeded": 427,
+      "pendingAccuracyRequired": 0.9522849462365591
+    },
+    {
+      "group": "2009-11",
+      "total": 43198,
+      "known": 34559,
+      "correct": 26329,
+      "pending": 8639,
+      "coverage": 0.8000138895319228,
+      "accuracy": 0.7618565352006713,
+      "lower": 0.6094958099912033,
+      "upper": 0.8094819204592805,
+      "status": "Unresolved",
+      "targetCorrect": 34559,
+      "additionalCorrectNeeded": 8230,
+      "additionalIncorrectNeeded": 410,
+      "pendingAccuracyRequired": 0.9526565574719297
+    },
+    {
+      "group": "2009-12",
+      "total": 44636,
+      "known": 35708,
+      "correct": 27834,
+      "pending": 8928,
+      "coverage": 0.7999820772470652,
+      "accuracy": 0.7794891900974572,
+      "lower": 0.6235773814857962,
+      "upper": 0.8235953042387311,
+      "status": "Unresolved",
+      "targetCorrect": 35709,
+      "additionalCorrectNeeded": 7875,
+      "additionalIncorrectNeeded": 1054,
+      "pendingAccuracyRequired": 0.8820564516129032
+    },
+    {
+      "group": "2010-01",
+      "total": 41447,
+      "known": 33158,
+      "correct": 27045,
+      "pending": 8289,
+      "coverage": 0.8000096508794364,
+      "accuracy": 0.8156402678086736,
+      "lower": 0.652520085892827,
+      "upper": 0.8525104350133906,
+      "status": "Unresolved",
+      "targetCorrect": 33158,
+      "additionalCorrectNeeded": 6113,
+      "additionalIncorrectNeeded": 2177,
+      "pendingAccuracyRequired": 0.7374834117505127
+    },
+    {
+      "group": "2010-02",
+      "total": 40316,
+      "known": 32253,
+      "correct": 26317,
+      "pending": 8063,
+      "coverage": 0.8000049608096041,
+      "accuracy": 0.8159551049514774,
+      "lower": 0.6527681317591031,
+      "upper": 0.8527631709494989,
+      "status": "Unresolved",
+      "targetCorrect": 32253,
+      "additionalCorrectNeeded": 5936,
+      "additionalIncorrectNeeded": 2128,
+      "pendingAccuracyRequired": 0.7362024060523379
+    },
+    {
+      "group": "2010-03",
+      "total": 42553,
+      "known": 34042,
+      "correct": 26606,
+      "pending": 8511,
+      "coverage": 0.7999905999576998,
+      "accuracy": 0.7815639504141942,
+      "lower": 0.6252438135971612,
+      "upper": 0.8252532136394614,
+      "status": "Unresolved",
+      "targetCorrect": 34043,
+      "additionalCorrectNeeded": 7437,
+      "additionalIncorrectNeeded": 1075,
+      "pendingAccuracyRequired": 0.8738103630595699
+    },
+    {
+      "group": "2010-04",
+      "total": 43198,
+      "known": 34559,
+      "correct": 26796,
+      "pending": 8639,
+      "coverage": 0.8000138895319228,
+      "accuracy": 0.7753696576868544,
+      "lower": 0.6203064956710959,
+      "upper": 0.8202926061391731,
+      "status": "Unresolved",
+      "targetCorrect": 34559,
+      "additionalCorrectNeeded": 7763,
+      "additionalIncorrectNeeded": 877,
+      "pendingAccuracyRequired": 0.8985993749276536
+    },
+    {
+      "group": "2010-05",
+      "total": 44638,
+      "known": 35710,
+      "correct": 26842,
+      "pending": 8928,
+      "coverage": 0.799991039025046,
+      "accuracy": 0.7516661999439933,
+      "lower": 0.6013262242932031,
+      "upper": 0.8013351852681572,
+      "status": "Unresolved",
+      "targetCorrect": 35711,
+      "additionalCorrectNeeded": 8869,
+      "additionalIncorrectNeeded": 60,
+      "pendingAccuracyRequired": 0.993391577060932
+    },
+    {
+      "group": "2010-06",
+      "total": 43196,
+      "known": 34557,
+      "correct": 24392,
+      "pending": 8639,
+      "coverage": 0.8000046300583388,
+      "accuracy": 0.7058483085916023,
+      "lower": 0.5646819149921289,
+      "upper": 0.7646772849337902,
+      "status": "Below target",
+      "targetCorrect": 34557,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2010-07",
+      "total": 44638,
+      "known": 35710,
+      "correct": 26121,
+      "pending": 8928,
+      "coverage": 0.799991039025046,
+      "accuracy": 0.7314757770932512,
+      "lower": 0.585174066938483,
+      "upper": 0.785183027913437,
+      "status": "Below target",
+      "targetCorrect": 35711,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2010-08",
+      "total": 37354,
+      "known": 29883,
+      "correct": 24621,
+      "pending": 7471,
+      "coverage": 0.7999946458210634,
+      "accuracy": 0.8239132617207108,
+      "lower": 0.659126197997537,
+      "upper": 0.8591315521764737,
+      "status": "Unresolved",
+      "targetCorrect": 29884,
+      "additionalCorrectNeeded": 5263,
+      "additionalIncorrectNeeded": 2209,
+      "pendingAccuracyRequired": 0.7044572346406104
+    },
+    {
+      "group": "2010-09",
+      "total": 37903,
+      "known": 30323,
+      "correct": 21759,
+      "pending": 7580,
+      "coverage": 0.8000158298815397,
+      "accuracy": 0.7175741186558058,
+      "lower": 0.574070654037939,
+      "upper": 0.7740548241563993,
+      "status": "Below target",
+      "targetCorrect": 30323,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2010-10",
+      "total": 44638,
+      "known": 35710,
+      "correct": 26233,
+      "pending": 8928,
+      "coverage": 0.799991039025046,
+      "accuracy": 0.734612153458415,
+      "lower": 0.5876831399256239,
+      "upper": 0.787692100900578,
+      "status": "Below target",
+      "targetCorrect": 35711,
+      "additionalCorrectNeeded": null,
+      "additionalIncorrectNeeded": 0,
+      "pendingAccuracyRequired": null
+    },
+    {
+      "group": "2010-11",
+      "total": 37203,
+      "known": 29763,
+      "correct": 22888,
+      "pending": 7440,
+      "coverage": 0.8000161277316346,
+      "accuracy": 0.7690085004871821,
+      "lower": 0.6152192027524662,
+      "upper": 0.8152030750208317,
+      "status": "Unresolved",
+      "targetCorrect": 29763,
+      "additionalCorrectNeeded": 6875,
+      "additionalIncorrectNeeded": 566,
+      "pendingAccuracyRequired": 0.9240591397849462
+    }
+  ],
+  "perClass": [
+    {
+      "label": "0",
+      "actual": 451486,
+      "predicted": 502852,
+      "hits": 383475,
+      "recall": 0.8493618849753923,
+      "precision": 0.7626001288649543
+    },
+    {
+      "label": "1",
+      "actual": 355122,
+      "predicted": 303756,
+      "hits": 235745,
+      "recall": 0.6638422851864992,
+      "precision": 0.7760998959691331
+    }
+  ],
+  "majority": 0.559734096364033,
+  "balanced": 0.7566020850809458,
+  "datasetSha256": "1a1c33f4db27e801924e425bcfbbb565efaa40d18e25a382d7d0330d9c5a8691",
+  "review": [
+    {
+      "record": 924275,
+      "sourceLine": 924276,
+      "id": "r0924275"
+    },
+    {
+      "record": 195460,
+      "sourceLine": 195461,
+      "id": "r0195460"
+    },
+    {
+      "record": 867315,
+      "sourceLine": 867316,
+      "id": "r0867315"
+    },
+    {
+      "record": 893685,
+      "sourceLine": 893686,
+      "id": "r0893685"
+    },
+    {
+      "record": 441010,
+      "sourceLine": 441011,
+      "id": "r0441010"
+    },
+    {
+      "record": 181085,
+      "sourceLine": 181086,
+      "id": "r0181085"
+    },
+    {
+      "record": 665260,
+      "sourceLine": 665261,
+      "id": "r0665260"
+    },
+    {
+      "record": 914005,
+      "sourceLine": 914006,
+      "id": "r0914005"
+    },
+    {
+      "record": 491285,
+      "sourceLine": 491286,
+      "id": "r0491285"
+    },
+    {
+      "record": 338975,
+      "sourceLine": 338976,
+      "id": "r0338975"
+    },
+    {
+      "record": 396165,
+      "sourceLine": 396166,
+      "id": "r0396165"
+    },
+    {
+      "record": 7675,
+      "sourceLine": 7676,
+      "id": "r0007675"
+    },
+    {
+      "record": 422950,
+      "sourceLine": 422951,
+      "id": "r0422950"
+    },
+    {
+      "record": 252960,
+      "sourceLine": 252961,
+      "id": "r0252960"
+    },
+    {
+      "record": 608805,
+      "sourceLine": 608806,
+      "id": "r0608805"
+    },
+    {
+      "record": 844250,
+      "sourceLine": 844251,
+      "id": "r0844250"
+    },
+    {
+      "record": 321520,
+      "sourceLine": 321521,
+      "id": "r0321520"
+    },
+    {
+      "record": 725015,
+      "sourceLine": 725016,
+      "id": "r0725015"
+    },
+    {
+      "record": 865495,
+      "sourceLine": 865496,
+      "id": "r0865495"
+    },
+    {
+      "record": 136450,
+      "sourceLine": 136451,
+      "id": "r0136450"
+    },
+    {
+      "record": 231825,
+      "sourceLine": 231826,
+      "id": "r0231825"
+    },
+    {
+      "record": 827230,
+      "sourceLine": 827231,
+      "id": "r0827230"
+    },
+    {
+      "record": 295490,
+      "sourceLine": 295491,
+      "id": "r0295490"
+    },
+    {
+      "record": 810620,
+      "sourceLine": 810621,
+      "id": "r0810620"
+    },
+    {
+      "record": 580680,
+      "sourceLine": 580681,
+      "id": "r0580680"
+    }
+  ],
+  "reviewMetadata": {
+    "algorithm": "mulberry32-fisher-yates-rejection-v1",
+    "seed": 42,
+    "datasetSha256": "1a1c33f4db27e801924e425bcfbbb565efaa40d18e25a382d7d0330d9c5a8691",
+    "columns": {
+      "prediction": "prediction",
+      "actual": "actual",
+      "group": "group",
+      "id": "id"
+    },
+    "requested": 25,
+    "selected": 25,
+    "pending": 201651
+  }
+}

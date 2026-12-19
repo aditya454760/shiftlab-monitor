@@ -1,0 +1,32 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.js --check
+      - run: node build.js
+      - run: git diff --exit-code -- ShiftLab-Monitor.html
+      - run: node --test
+      - name: Verify tests from outside the project
+        working-directory: /tmp
+        run: node --test "$GITHUB_WORKSPACE"/tests/*.test.js
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_test.py
