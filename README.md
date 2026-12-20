@@ -98,7 +98,7 @@ See [REPORT-FORMAT.md](REPORT-FORMAT.md) for the JSON contract. A review sample 
 
 ### Million-row pending-label replay
 
-The source archive includes a compact lossless replay fixture from the archived **fullLinear seed 0** model (distinct from the HGB report above). It contains the original 1,008,259 prediction/outcome pairs in chronological order. No new predictions were trained or fabricated. Every fifth record's actual label is deliberately withheld in the pending snapshot; this is an artificial software exercise, not observed delays.
+The repository includes a compact lossless replay fixture from the archived **fullLinear seed 0** model (distinct from the HGB report above). It contains the original 1,008,259 prediction/outcome pairs in chronological order. No new predictions were trained or fabricated. Every fifth record's actual label is deliberately withheld in the pending snapshot; this is an artificial software exercise, not observed delays.
 
 Generate the two CSVs locally (roughly 21 MB each; no network or external dependencies):
 
@@ -137,10 +137,10 @@ python -m playwright install chromium
 python tests/browser_test.py
 ```
 
-Set `CHROMIUM_EXECUTABLE` to a local Chromium executable if needed. The manual Chrome release checks passed on Windows. The automated Playwright suite and GitHub Actions browser job still require a successful run. See [BROWSER-SMOKE-TEST.md](BROWSER-SMOKE-TEST.md) for the local release gate and manual download verification, and [VALIDATION.md](VALIDATION.md) for the current validation record. Node tests can be invoked from outside the repository using absolute paths; CI tests both working directories.
+Set `CHROMIUM_EXECUTABLE` to a local Chromium executable if needed. The manual Chrome release checks passed on Windows, and the automated Playwright suite passed in Chromium in the GitHub Actions browser job ([run](https://github.com/aditya454760/shiftlab-monitor/actions/runs/50509046058)). Other browsers have not been tested automatically. See [BROWSER-SMOKE-TEST.md](BROWSER-SMOKE-TEST.md) for the local release gate and manual download verification, and [VALIDATION.md](VALIDATION.md) for the current validation record. Node tests can be invoked from outside the repository using absolute paths; CI tests both working directories.
 
 ## Limitations
 
-Single-label classification only. No probability calibration, time alignment, multi-label classification, anomaly detection or automatic deployment decisions. CSV is processed in memory; split very large logs into meaningful cohorts or use the CLI. A production memory/performance benchmark and cross-browser verification remain open. The tool does not establish fairness, a model's safety, a business threshold, or that delay is random. Review a model and the data before taking operational action.
+Single-label classification only. No probability calibration, time alignment, multi-label classification, anomaly detection or automatic deployment decisions. CSV is processed in memory; split very large logs into meaningful cohorts or use the CLI. A production memory/performance benchmark and testing in browsers other than Chromium remain open. The tool does not establish fairness, a model's safety, a business threshold, or that delay is random. Review a model and the data before taking operational action.
 
 This is an early software release (v0.1.2). The software is available under the [MIT License](LICENSE). Third-party derived replay data retain their separate terms in [DATA-NOTICE.md](DATA-NOTICE.md).
