@@ -22,17 +22,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 --><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>ShiftLab Monitor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#163133;font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 5% 64px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #c7d5cf;padding-bottom:18px;font-size:17px}header b:before{content:"";display:inline-block;width:21px;height:15px;vertical-align:middle;margin-right:10px;background:linear-gradient(120deg,#08796b 42%,transparent 42% 56%,#e49843 56%)}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1.6px;margin:30px 0 4px;line-height:1.15}h2{font-size:19px;margin:0}p{margin:6px 0 14px;color:#496062}small,label,th{font-size:13px;color:#465f60}button,.btn,input,select{font:inherit;border:1px solid #b7c9c6;background:white;border-radius:7px;padding:10px 14px;color:#163133}button,.btn{font-weight:600;cursor:pointer}.primary{background:#09685c;color:white;border-color:#09685c}button:hover,.btn:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}section,.card{background:white;border:1px solid #dae3df;border-radius:13px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.card{margin:0;padding:16px}.card b{display:block;font-size:25px;letter-spacing:-1px}select,input{width:100%;display:block;margin-top:4px;min-width:0}label{min-width:0}#file{max-width:320px;font-size:14px}#status{padding:15px;background:#e3f3ed;border-radius:8px;margin:16px 0}#error{color:#9b3127;font-weight:bold}.scroll{overflow:auto;max-height:390px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e0e7e4;white-space:nowrap}th{position:sticky;top:0;background:white}th:first-child,td:first-child{text-align:left}code{background:#e7eeeb;padding:2px 5px}#track{height:17px;background:#e8eeeb;position:relative;border-radius:5px;margin:22px 0 10px}#track i{position:absolute;height:100%;background:#0c7969}#track .maybe{background:repeating-linear-gradient(120deg,#f1cb97 0 6px,#f8e3c6 6px 10px)}#track .mark{height:29px;width:2px;background:#1d2929;top:-6px}#n{width:105px}#seed{width:170px}.actions{justify-content:flex-start}.card b{overflow-wrap:anywhere}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0c7969;outline-offset:3px}#status[data-state="Below target"]{background:#f9e2dc;color:#812c20}#status[data-state="Unresolved"]{background:#f8edd8;color:#79500d}footer{margin-top:25px}summary{cursor:pointer}details{margin-top:12px}
 </style>
-<main><header><b>ShiftLab Monitor</b><small>Local analysis &nbsp; / &nbsp; v0.1.2</small></header>
+<main><header><b>ShiftLab Monitor</b><small>Local analysis &nbsp; / &nbsp; v0.2.0 preview</small></header>
 <h1>Can you trust this batch?</h1><p>Check classification results, even when some outcomes are still missing.</p>
+<section><h2>Load trained model (new)</h2><p>Upload an existing scikit-learn classifier and a feature dataset directly. Run <code>python model_bridge.py</code> and open <code>http://127.0.0.1:8765</code>. Models run locally; loading untrusted joblib/pickle files can execute code.</p>
+<div class="grid"><label>Trained model (.joblib/.pkl)<input type="file" id="modelFile" accept=".joblib,.pkl,.pickle"></label><label>Feature data (.csv/.xlsx/.parquet)<input type="file" id="featureFile" accept=".csv,.xlsx,.parquet"></label><label>Ground-truth column (optional)<input id="modelTruth" placeholder="e.g. target"></label><label>Group column (optional)<input id="modelGroup" placeholder="e.g. region"></label><label>Unique ID column (optional)<input id="modelId" placeholder="e.g. record_id"></label></div>
+<label style="display:block;margin:12px 0"><input type="checkbox" id="trustModel" style="display:inline;width:auto"> I created or trust this model file and understand that pickle/joblib loading can run code.</label>
+<button class="primary" id="runModel">Run trained model and monitor predictions</button><p id="modelError" role="alert"></p><small>The trained-model feature runs only with the local Python bridge. Standalone HTML remains an offline CSV analyzer. The ground-truth column is optional: when omitted, all predictions are pending.</small></section>
 <section><div class="row"><div><b>Open a CSV file</b><br><small>Data stays in this browser tab.</small></div><input type="file" aria-label="Prediction CSV" id="file" accept=".csv,text/csv"><button id="demo">Try sample data</button></div>
-<details><summary>CSV format</summary><p>Include one prediction and one actual class per row. Leave missing outcomes blank. Optionally add a unique ID and a group such as week, site or model version. Map columns below.</p><code>id,prediction,actual,group</code><br><code>42,billing,,week-1</code></details>
+<details><summary>CSV format</summary><p>Include one prediction and one actual class per row. Leave missing outcomes blank. Optionally add a unique ID and a group such as week, site or model version. Map columns below. Unknown CSV layouts require explicit confirmation before a result is shown.</p><code>id,prediction,actual,group</code><br><code>42,billing,,week-1</code></details>
 <p id="error" role="alert"></p>
-<div id="controls" hidden><p id="source"></p><div class="grid"><label>Prediction<select id="pred"></select></label><label>Actual class<select id="truth"></select></label><label>Group by<select id="grp"></select></label><label>Unique ID<select id="uid"></select></label><label>Accuracy target %<input type="number" id="target" min="0" max="100" step="any" value="80"></label></div></div></section>
+<div id="controls" hidden><p id="source"></p><p id="mappingWarning" hidden>Review the prediction and actual-class columns, then click Confirm mapping. No accuracy verdict is shown until you confirm.</p><button id="confirmMapping" hidden>Confirm mapping</button><div class="grid"><label>Prediction<select id="pred"></select></label><label>Actual class<select id="truth"></select></label><label>Group by<select id="grp"></select></label><label>Unique ID<select id="uid"></select></label><label>Accuracy target %<input type="number" id="target" min="0" max="100" step="any" value="80"></label></div></div></section>
 <div id="report" hidden>
 <div class="grid" id="cards"></div>
 <section><div class="row"><h2>Possible accuracy for the full batch</h2><b id="range"></b></div>
@@ -196,7 +200,7 @@ function reviewDraw(pending,n,seed,datasetSha256,columns){
 if(typeof module!=='undefined')module.exports={DEFAULT_FLOOR,SCHEMA_VERSION,REVIEW_ALGORITHM,assess,parseCSV,parseTargetPercent,parseWhole,sample,seededSample,reviewDraw};
 
 const $=id=>document.getElementById(id),pct=n=>n===null?'—':(n*100).toFixed(2)+'%';
-let data,result,sourceText="",loadToken=0;
+let data,result,sourceText="",loadToken=0,mappingConfirmed=false;
 function table(id,headers,rows){
  const el=document.createElement('table');
  for(const [i,row] of [headers,...rows].entries()){
@@ -218,6 +222,7 @@ async function fingerprint(text){
 }
 function render(){
  $('report').hidden=true;$('error').textContent='';result=null;
+ if(!mappingConfirmed){$('mappingWarning').hidden=false;$('confirmMapping').hidden=false;return;}
  try{
   const floor=parseTargetPercent($('target').value);
   result=assess(data,{prediction:$('pred').value,actual:$('truth').value,group:$('grp').value,id:$('uid').value},floor);
@@ -234,25 +239,27 @@ function render(){
   $('sample').disabled=!result.pending.length;$('report').hidden=false;
  }catch(e){$('error').textContent=e.message;}
 }
-function reset(){loadToken++;data=result=null;sourceText='';$('seed').value='';$('controls').hidden=$('report').hidden=true;$('error').textContent='';result=null;$('file').value='';for(const k of ['cards','decisionCards','decision','groups','classes','source','pred','truth','grp','uid','range','status'])$(k).replaceChildren();}
+function reset(){loadToken++;data=result=null;sourceText='';mappingConfirmed=false;$('mappingWarning').hidden=true;$('confirmMapping').hidden=true;$('seed').value='';$('controls').hidden=$('report').hidden=true;$('error').textContent='';result=null;$('file').value='';for(const k of ['cards','decisionCards','decision','groups','classes','source','pred','truth','grp','uid','range','status'])$(k).replaceChildren();}
 function loadCSV(str,name){
  reset();
  try{
   sourceText=str;data=parseCSV(str);$('source').textContent=name;
+  const standard=data.header.includes('prediction')&&data.header.includes('actual');
   for(const [id,key,idx] of [['pred','prediction',0],['truth','actual',1],['grp','group',-1],['uid','id',-1]]){
    const select=$(id);
    if(idx<0)select.add(new Option('None',''));
    for(const col of data.header)select.add(new Option(col,col));
-   select.value=data.header.includes(key)?key:data.header[idx]||'';
+   select.value=data.header.includes(key)?key:(idx<0?'':(standard?data.header[idx]||'':''));
   }
-  $('controls').hidden=false;render();
+  mappingConfirmed=standard;$('controls').hidden=false;render();
  }catch(e){$('error').textContent=e.message;}
 }
 function save(obj,name){
  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
-$('controls').onchange=render;
+$('controls').onchange=()=>{if(!mappingConfirmed){$('report').hidden=true;return;}render();};
+$('confirmMapping').onclick=()=>{const p=$('pred').value,t=$('truth').value;if(!p||!t||p===t){$('error').textContent='Explicitly choose two different prediction and ground-truth columns.';return;}mappingConfirmed=true;$('mappingWarning').hidden=true;$('confirmMapping').hidden=true;render();};
 $('demo').onclick=()=>loadCSV("id,prediction,actual,group\na01,refund,refund,Monday\na02,billing,billing,Monday\na03,support,support,Monday\na04,billing,billing,Monday\na05,refund,support,Tuesday\na06,support,support,Tuesday\na07,billing,,Tuesday\na08,support,,Tuesday\na09,support,refund,Wednesday\na10,billing,billing,Wednesday\na11,refund,refund,Wednesday\na12,refund,refund,Wednesday\n",'Illustrative support tickets · demo');
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const token=++loadToken;try{const str=await f.text();if(token===loadToken)loadCSV(str,f.name);}catch(e){if(token===loadToken){reset();$('error').textContent='File could not be read.';}}};
 $('save').onclick=async()=>{const snapshot=result,text=sourceText;if(!snapshot)return;try{const hash=await fingerprint(text);save({...snapshot.summary,datasetSha256:hash},'shiftlab-report.json');$('error').textContent='';}catch(e){$('error').textContent='Could not export report: '+e.message;}};
@@ -265,4 +272,18 @@ $('sample').onclick=async()=>{const snapshot=result,text=sourceText;if(!snapshot
  $('error').textContent='';
 }catch(e){$('error').textContent=e.message;}};
 $('clear').onclick=reset;
+$('runModel').onclick=async()=>{
+ const error=$('modelError'),button=$('runModel');error.textContent='';
+ const mf=$('modelFile').files[0],df=$('featureFile').files[0];
+ if(!mf||!df){error.textContent='Select both a trained model and feature dataset.';return;}
+ if(!$('trustModel').checked){error.textContent='Confirm that you trust the serialized model file.';return;}
+ if(location.protocol==='file:'){error.textContent='Start the local Python bridge and open http://127.0.0.1:8765 to run models.';return;}
+ const fd=new FormData();fd.set('model',mf);fd.set('dataset',df);fd.set('actual_column',$('modelTruth').value);fd.set('group_column',$('modelGroup').value);fd.set('id_column',$('modelId').value);fd.set('trust_pickle','true');
+ button.disabled=true;button.textContent='Running model…';
+ try{
+  const resp=await fetch('/api/predict',{method:'POST',headers:{'X-ShiftLab-Local':'model-import-v1'},body:fd});
+  const payload=await resp.json();if(!resp.ok)throw Error(payload.detail||'Model import failed');
+  loadCSV(payload.csv,mf.name+' + '+df.name+' ('+payload.metadata.rows+' rows)');
+ }catch(e){error.textContent='Could not run model: '+e.message;}finally{button.disabled=false;button.textContent='Run trained model and monitor predictions';}
+};
 </script></html>
