@@ -4,6 +4,11 @@
 
 ShiftLab Monitor is a dependency-free browser tool, Node CLI, and JavaScript library. It computes deterministic performance bounds, distinguishes settled from unresolved decisions, and produces reproducible samples for manual label review.
 
+### Refreshed workspace interface (v0.2 preview)
+
+The interface now separates two entry points: **Analyze prediction data** (standalone CSV upload) and **Run a trained model** (requires the local Python bridge). Both lead to the same accuracy-bounds dashboard and reproducible review/export workflow. Features include clearer data mapping, responsive metric cards, decision-support panels, grouped metrics, accessible input labels, and narrow-screen layouts. No analytics or external front-end dependencies are required.
+
+
 ## Quick start
 
 ### Browser — no installation
