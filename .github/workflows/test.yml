@@ -28,5 +28,8 @@ jobs:
         with:
           node-version: 22
       - run: pip install playwright==1.62.0
+      - run: pip install -r requirements-model.txt pytest onnxruntime onnx
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_test.py
+      - run: python -m pytest -q tests/test_model_bridge.py -k "not torchscript"
+      - run: python -m pytest -q tests/test_live_model_browser.py

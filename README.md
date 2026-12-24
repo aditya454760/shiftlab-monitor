@@ -177,3 +177,10 @@ node build.js --check
 ```
 
 Because predictions are generated in memory and immediately passed to the browser, the monitor's report fingerprint covers the **generated prediction CSV**, not the binary model or original source dataset. Keep model and dataset provenance separately for audits.
+
+
+## Additional trained model formats (experimental)
+
+Version 0.3 preview supports trusted `.pt`/`.torchscript` TorchScript and `.onnx` ONNX Runtime CPU models in addition to existing scikit-learn joblib/pickle. Install the relevant optional dependency: `pip install torch` for TorchScript, `pip install onnxruntime` for ONNX. Keras `.keras` and raw PyTorch `state_dict` files are **not** supported; these require a model architecture/preprocessing specification.
+
+The new formats currently require **numeric feature data**, in the same order as the model expects. Supply the feature column list in the UI when the dataset contains other columns. Supported outputs are discrete classes (one value per row), or multi-class scores/logits (class indices are selected using argmax). Floating one-dimensional probabilities are deliberately rejected rather than silently treated as labels. Class-index semantics must match the ground truth, and a preprocessing mismatch can invalidate results. **Never upload untrusted serialized models.**
