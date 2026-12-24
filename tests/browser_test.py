@@ -118,8 +118,13 @@ class BrowserTest(unittest.TestCase):
         self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         self.upload('id,id\n1,2')
         expect(p.locator('#report')).to_be_hidden()
-        p.locator('#pred').select_option('id')
-        p.locator('#truth').select_option('id')
+        expect(p.locator('#controls')).to_be_hidden()
+        expect(p.locator('#error')).to_contain_text('unique, nonempty column names')
+        # A second valid but unrecognized mapping must explicitly be confirmed.
+        self.upload('key,pred,truth\n1,cat,cat')
+        expect(p.locator('#report')).to_be_hidden()
+        p.locator('#pred').select_option('pred')
+        p.locator('#truth').select_option('pred')
         p.locator('#confirmMapping').click()
         expect(p.locator('#error')).to_contain_text('different')
 
