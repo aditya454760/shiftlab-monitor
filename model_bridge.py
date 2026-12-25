@@ -231,19 +231,34 @@ def _predict(model_bytes: bytes, model_filename: str, data_bytes: bytes, data_fi
             missing = [c for c in names if c not in df.columns]
             if missing:
                 raise HTTPException(status_code=422, detail="Missing model features: " + ", ".join(missing[:15]))
+            if feature_columns.strip():
+                ordered = [name.strip() for name in feature_columns.split(',')]
+                if names != ordered:
+                    raise HTTPException(status_code=422, detail="Feature order must match fitted sklearn model feature order")
+            features = df[names]
         else:
-            names = [c for c in df.columns if c not in excluded]
+            # Fitted on a plain array: no stored names, so use the listed feature
+            # columns in the given order, or else every column not assigned a role.
+            if feature_columns.strip():
+                names = [name.strip() for name in feature_columns.split(',')]
+                if not all(names) or len(set(names)) != len(names):
+                    raise HTTPException(status_code=422, detail="Feature columns must be distinct, non-empty names")
+                missing = [name for name in names if name not in df.columns]
+                if missing:
+                    raise HTTPException(status_code=422, detail="Missing feature columns: " + ", ".join(missing[:15]))
+                if excluded.intersection(names):
+                    raise HTTPException(status_code=422, detail="Select feature columns distinct from ID, group and ground truth")
+            else:
+                names = [c for c in df.columns if c not in excluded]
             expected = getattr(model, "n_features_in_", None)
             if expected is not None and len(names) != expected:
-                raise HTTPException(status_code=422, detail=f"Model expects {expected} features; selected data has {len(names)}. Provide the correct dataset and role columns")
-        if feature_columns.strip():
-            ordered = [name.strip() for name in feature_columns.split(',')]
-            if names != ordered:
-                raise HTTPException(status_code=422, detail="Feature order must match fitted sklearn model feature order")
+                raise HTTPException(status_code=422, detail=f"Model expects {expected} features; selected data has {len(names)}. List the feature columns in training order, or provide the correct dataset and role columns")
+            # Pass an array, as at fit time, so sklearn does not warn about feature names.
+            features = df[names].to_numpy()
         if not names:
             raise HTTPException(status_code=422, detail="No feature columns remain")
         try:
-            prediction = model.predict(df[names])
+            prediction = model.predict(features)
         except Exception as exc:
             raise HTTPException(status_code=422, detail=f"Model inference failed: {type(exc).__name__}: {exc}") from exc
         adapter = "scikit-learn trusted joblib"
