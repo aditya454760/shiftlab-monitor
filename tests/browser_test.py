@@ -101,11 +101,14 @@ class BrowserTest(unittest.TestCase):
     def test_mapping_multiline_injection_and_mobile_layout(self):
         p=self.page
         self.upload('key, pred, truth, team\r\n\r\n  "a,1" , "cat" , , "<img src=x onerror=alert(1)>"\r\n"next",dog,dog,red')
-        expect(p.locator('#report')).to_be_visible()
+        expect(p.locator('#report')).to_be_hidden()
+        expect(p.locator('#mappingWarning')).to_be_visible()
         p.locator('#truth').select_option('truth')
         p.locator('#pred').select_option('pred')
         p.locator('#uid').select_option('key')
         p.locator('#grp').select_option('team')
+        p.locator('#confirmMapping').click()
+        expect(p.locator('#report')).to_be_visible()
         expect(p.locator('#groups')).to_contain_text('<img src=x onerror=alert(1)>')
         self.assertEqual(p.locator('#groups img').count(),0)
         p.locator('#seed').fill('0')
@@ -115,7 +118,15 @@ class BrowserTest(unittest.TestCase):
         self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         self.upload('id,id\n1,2')
         expect(p.locator('#report')).to_be_hidden()
-        expect(p.locator('#error')).to_contain_text('unique')
+        expect(p.locator('#controls')).to_be_hidden()
+        expect(p.locator('#error')).to_contain_text('unique, nonempty column names')
+        # A second valid but unrecognized mapping must explicitly be confirmed.
+        self.upload('key,pred,truth\n1,cat,cat')
+        expect(p.locator('#report')).to_be_hidden()
+        p.locator('#pred').select_option('pred')
+        p.locator('#truth').select_option('pred')
+        p.locator('#confirmMapping').click()
+        expect(p.locator('#error')).to_contain_text('different')
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

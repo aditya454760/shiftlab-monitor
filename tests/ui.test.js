@@ -24,8 +24,11 @@ test('built HTML logic with a simulated DOM',()=>{
  assert.match(nodes.status.textContent,/Meets target/);
  nodes.clear.onclick();assert.ok(nodes.report.hidden);
  ctx.loadCSV('pred,truth\ncat,cat\ndog,dog','example');
+ assert.equal(nodes.report.hidden,true);
+ nodes.pred.value='pred';nodes.truth.value='truth';nodes.confirmMapping.onclick();
  assert.match(nodes.range.textContent,/100.00%/);
- ctx.loadCSV('id,id\n1,2','bad');assert.ok(nodes.report.hidden);assert.ok(nodes.error.textContent);
+ ctx.loadCSV('id,id\n1,2','bad');assert.ok(nodes.report.hidden);
+ nodes.pred.value='id';nodes.truth.value='id';nodes.confirmMapping.onclick();assert.ok(nodes.error.textContent);
 });
 
 test('embedded browser export uses matching seed, fingerprint and CLI schema',async()=>{

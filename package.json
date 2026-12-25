@@ -1,7 +1,7 @@
 {
   "name": "shiftlab-monitor",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.3.0",
   "main": "core.js",
   "engines": {
     "node": ">=20"

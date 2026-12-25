@@ -5,3 +5,7 @@ review-ids.json
 .DS_Store
 examples/generated/
 __pycache__/
+*.joblib
+*.pkl
+*.pickle
+.pytest_cache/
