@@ -57,6 +57,29 @@ def test_local_api_browser_style_upload(artifacts):
     assert no_trust.status_code==422
 
 
+def test_array_trained_sklearn_model_with_extra_columns(artifacts):
+    _, df = artifacts
+    iris = load_iris()
+    features = ['sepal length (cm)', 'petal width (cm)']
+    # Trained on a plain array, so the model has no feature_names_in_.
+    model = LogisticRegression(max_iter=400).fit(iris.data[:, [0, 3]], iris.target)
+    assert not hasattr(model, 'feature_names_in_')
+    buf = io.BytesIO(); joblib.dump(model, buf)
+    data = df.to_csv(index=False).encode()
+    csv, meta = _predict(buf.getvalue(), 'array.joblib', data, 'iris.csv', 'target', 'group', 'id', True, ','.join(features))
+    got = pd.read_csv(io.StringIO(csv))
+    assert meta['features'] == features
+    assert got.prediction.tolist() == model.predict(iris.data[:, [0, 3]]).tolist()
+    with pytest.raises(Exception, match='expects 2 features'):
+        _predict(buf.getvalue(), 'array.joblib', data, 'iris.csv', 'target', 'group', 'id', True)
+    with pytest.raises(Exception, match='expects 2 features'):
+        _predict(buf.getvalue(), 'array.joblib', data, 'iris.csv', 'target', 'group', 'id', True, 'sepal length (cm)')
+    with pytest.raises(Exception, match='Missing feature columns'):
+        _predict(buf.getvalue(), 'array.joblib', data, 'iris.csv', 'target', 'group', 'id', True, 'sepal length (cm),nope')
+    with pytest.raises(Exception, match='distinct from ID'):
+        _predict(buf.getvalue(), 'array.joblib', data, 'iris.csv', 'target', 'group', 'id', True, 'sepal length (cm),target')
+
+
 def test_torchscript_inference_and_invalid_float_probabilities():
     import torch
     class LinearLogits(torch.nn.Module):

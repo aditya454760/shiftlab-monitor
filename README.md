@@ -4,7 +4,7 @@
 
 ShiftLab Monitor is a dependency-free browser tool, Node CLI, and JavaScript library. It computes deterministic performance bounds, distinguishes settled from unresolved decisions, and produces reproducible samples for manual label review.
 
-### Refreshed workspace interface (v0.2 preview)
+### Workspace interface
 
 The interface now separates two entry points: **Analyze prediction data** (standalone CSV upload) and **Run a trained model** (requires the local Python bridge). Both lead to the same accuracy-bounds dashboard and reproducible review/export workflow. Features include clearer data mapping, responsive metric cards, decision-support panels, grouped metrics, accessible input labels, and narrow-screen layouts. No analytics or external front-end dependencies are required.
 
@@ -142,15 +142,15 @@ python -m playwright install chromium
 python tests/browser_test.py
 ```
 
-Set `CHROMIUM_EXECUTABLE` to a local Chromium executable if needed. A GitHub Actions browser job is provided but has not been run on GitHub. See [BROWSER-SMOKE-TEST.md](BROWSER-SMOKE-TEST.md) for the local release gate and manual download verification, and [VALIDATION.md](VALIDATION.md) for the current validation record. Node tests can be invoked from outside the repository using absolute paths; CI tests both working directories.
+Set `CHROMIUM_EXECUTABLE` to a local Chromium executable if needed. GitHub Actions runs the Playwright suite in Chromium on every push and pull request; for the v0.3.0 commit it passed, together with the model-bridge and live model-upload browser tests ([run](https://github.com/aditya454760/shiftlab-monitor/actions/runs/51754337162)). Other browsers are not tested automatically. See [BROWSER-SMOKE-TEST.md](BROWSER-SMOKE-TEST.md) for the local release gate and manual download verification, and [VALIDATION.md](VALIDATION.md) for the current validation record. Node tests can be invoked from outside the repository using absolute paths; CI tests both working directories.
 
 ## Limitations
 
 Single-label classification only. No probability calibration, time alignment, multi-label classification, anomaly detection or automatic deployment decisions. CSV is processed in memory; split very large logs into meaningful cohorts or use the CLI. A production memory/performance benchmark and cross-browser verification remain open. The tool does not establish fairness, a model's safety, a business threshold, or that delay is random. Review a model and the data before taking operational action.
 
-This is a development release, not yet a public or production release. The source includes the proposed MIT software license (see [LICENSE](LICENSE)); the project owner should confirm copyright ownership and licensing before GitHub publication. Third-party derived replay data retain their separate terms in [DATA-NOTICE.md](DATA-NOTICE.md).
+This is an early release (v0.3.0), not yet production software. The software is available under the [MIT License](LICENSE). Third-party derived replay data retain their separate terms in [DATA-NOTICE.md](DATA-NOTICE.md).
 
-## v0.2.0 preview — import a trained classifier directly
+## Import a trained classifier directly
 
 The offline HTML still supports prediction CSVs without installing anything. To upload a **trained scikit-learn model** and run its predictions, install the optional Python bridge and open ShiftLab Monitor through localhost:
 
@@ -160,7 +160,7 @@ python model_bridge.py
 # Open http://127.0.0.1:8765
 ```
 
-In **Load trained model**, choose a `.joblib` / `.pkl` / `.pickle` **trusted** scikit-learn classifier or pipeline, and a feature file (`.csv`, `.xlsx`, or `.parquet` with `pyarrow` installed). If present, enter the exact ground-truth column name, group name and unique ID column. The tool runs `predict()` locally, creates `id,prediction,actual,group` records, and opens the usual monitoring report, including accurate bounds and the pending-label queue. If ground truth is not available, leave it blank; those records will correctly show as pending.
+In **Load trained model**, choose a `.joblib` / `.pkl` / `.pickle` **trusted** scikit-learn classifier or pipeline, and a feature file (`.csv`, `.xlsx`, or `.parquet` with `pyarrow` installed). If present, enter the exact ground-truth column name, group name and unique ID column. A model fitted on a DataFrame uses the feature names it stored. A model fitted on a plain array has none, so list its feature columns in training order whenever the file has other columns. The tool runs `predict()` locally, creates `id,prediction,actual,group` records, and opens the usual monitoring report, including accurate bounds and the pending-label queue. If ground truth is not available, leave it blank; those records will correctly show as pending.
 
 **Model trust warning:** `joblib`/pickle loading can execute arbitrary Python code. **Never upload a model from an untrusted party.** Only files you trained yourself or have independently verified can be loaded, and the explicit trust checkbox is required. The bridge listens on loopback (`127.0.0.1`) only and rejects cross-origin upload requests. It does not upload datasets or models to a remote server. Do not expose the port to a network or run it with elevated privileges.
 
@@ -181,6 +181,6 @@ Because predictions are generated in memory and immediately passed to the browse
 
 ## Additional trained model formats (experimental)
 
-Version 0.3 preview supports trusted `.pt`/`.torchscript` TorchScript and `.onnx` ONNX Runtime CPU models in addition to existing scikit-learn joblib/pickle. Install the relevant optional dependency: `pip install torch` for TorchScript, `pip install onnxruntime` for ONNX. Keras `.keras` and raw PyTorch `state_dict` files are **not** supported; these require a model architecture/preprocessing specification.
+Since v0.3.0, ShiftLab also supports trusted `.pt`/`.torchscript` TorchScript and `.onnx` ONNX Runtime CPU models in addition to existing scikit-learn joblib/pickle. Install the relevant optional dependency: `pip install torch` for TorchScript, `pip install onnxruntime` for ONNX. Keras `.keras` and raw PyTorch `state_dict` files are **not** supported; these require a model architecture/preprocessing specification.
 
 The new formats currently require **numeric feature data**, in the same order as the model expects. Supply the feature column list in the UI when the dataset contains other columns. Supported outputs are discrete classes (one value per row), or multi-class scores/logits (class indices are selected using argmax). Floating one-dimensional probabilities are deliberately rejected rather than silently treated as labels. Class-index semantics must match the ground truth, and a preprocessing mismatch can invalidate results. **Never upload untrusted serialized models.**

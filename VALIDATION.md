@@ -1,4 +1,10 @@
-# Validation record — v0.1.2 release validation
+# Validation record — v0.3.0
+
+- **Automated checks on GitHub:** for the v0.3.0 commit (f32442d), GitHub Actions passed 26/26 Node tests from both working directories, 3/3 Playwright browser tests in Chromium, 5 model-bridge tests (the TorchScript test is not run in CI) and the live model-upload browser test ([run](https://github.com/aditya454760/shiftlab-monitor/actions/runs/51754337162)).
+- **Since then:** a scikit-learn model fitted on a plain array (no stored feature names) can be used with a data file that has extra columns, by listing its feature columns in training order. `tests/test_model_bridge.py` covers this case.
+- Not yet verified: the TorchScript test in CI, browsers other than Chromium, and production-scale performance.
+
+## Prior v0.1.2 record
 
 ## Review close-out
 
